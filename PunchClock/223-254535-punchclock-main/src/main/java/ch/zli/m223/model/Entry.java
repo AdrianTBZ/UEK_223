@@ -2,10 +2,15 @@ package ch.zli.m223.model;
 
 import jakarta.persistence.*;
 
+import lombok.Data;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
-import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Data
 @Entity
 public class Entry {
   @Id
@@ -19,27 +24,11 @@ public class Entry {
   @Column(nullable = false)
   private LocalDateTime checkOut;
 
-  public Long getId() {
-    return id;
-  }
+  @JsonIgnoreProperties({"entries"})
+  @ManyToOne
+  private Category category;
 
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  public LocalDateTime getCheckIn() {
-    return checkIn;
-  }
-
-  public void setCheckIn(LocalDateTime checkIn) {
-    this.checkIn = checkIn;
-  }
-
-  public LocalDateTime getCheckOut() {
-    return checkOut;
-  }
-
-  public void setCheckOut(LocalDateTime checkOut) {
-    this.checkOut = checkOut;
-  }
+  @JsonIgnoreProperties({"entries"})
+  @ManyToMany
+  private List<Tag> tags = List.of();
 }

@@ -1,10 +1,12 @@
 package ch.zli.m223.service;
 
 import java.util.List;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
+
 import ch.zli.m223.model.Entry;
 
 @ApplicationScoped
@@ -24,23 +26,13 @@ public class EntryService {
     }
 
     @Transactional
-    public void deleteEntry(Long id) {
+    public void deleteEntry(long id) {
         Entry entry = entityManager.find(Entry.class, id);
-        if (entry != null) {
-            entityManager.remove(entry);
-        }
+        entityManager.remove(entry);
     }
 
     @Transactional
-    public Entry updateEntry(Long id, Entry updatedEntry) {
-        Entry existingEntry = entityManager.find(Entry.class, id);
-        if (existingEntry == null) {
-            return null; // oder optional eine Exception werfen
-        }
-
-        existingEntry.setCheckIn(updatedEntry.getCheckIn());
-        existingEntry.setCheckOut(updatedEntry.getCheckOut());
-        entityManager.merge(existingEntry);
-        return existingEntry;
+    public Entry updateEntry(Entry entry) {
+        return entityManager.merge(entry);
     }
 }
